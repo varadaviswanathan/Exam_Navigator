@@ -1,0 +1,85 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\create_mock_test_question.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}Add Mock Test Question{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Add Questions</h2>
+    <form action="{{ url_for('educator.add_mock_test_question') }}" method="POST">
+        <div class="mb-3">
+            <label for="test_id" class="form-label">Mock Test</label>
+            <select class="form-control" id="test_id" name="test_id" required>
+                {% for mock_test in mock_tests %}
+                    <option value="{{ mock_test.id }}">{{ mock_test.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div id="questions-container">
+            <div class="question-block">
+                <div class="mb-3">
+                    <label for="question_text" class="form-label">Question Text</label>
+                    <textarea class="form-control" id="question_text" name="question_text[]" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="option_a" class="form-label">Option A</label>
+                    <input type="text" class="form-control" id="option_a" name="option_a[]" required>
+                </div>
+                <div class="mb-3">
+                    <label for="option_b" class="form-label">Option B</label>
+                    <input type="text" class="form-control" id="option_b" name="option_b[]" required>
+                </div>
+                <div class="mb-3">
+                    <label for="option_c" class="form-label">Option C</label>
+                    <input type="text" class="form-control" id="option_c" name="option_c[]" required>
+                </div>
+                <div class="mb-3">
+                    <label for="option_d" class="form-label">Option D</label>
+                    <input type="text" class="form-control" id="option_d" name="option_d[]" required>
+                </div>
+                <div class="mb-3">
+                    <label for="correct_answer" class="form-label">Correct Answer</label>
+                    <select class="form-control" id="correct_answer" name="correct_answer[]" required>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="add-question">Add Another Question</button>
+        <button type="submit" class="btn btn-primary">Add Questions</button>
+    </form>
+    <div class="mt-4">
+        <h3>Existing Questions</h3>
+        <ul class="list-group">
+            {% for mock_test in mock_tests %}
+                <li class="list-group-item">
+                    <h5>{{ mock_test.title }}</h5>
+                    <ul>
+                        {% for question in mock_test.questions %}
+                            <li>
+                                <strong>Q:</strong> {{ question.question_text }}<br>
+                                <strong>A:</strong> {{ question.option_a }}<br>
+                                <strong>B:</strong> {{ question.option_b }}<br>
+                                <strong>C:</strong> {{ question.option_c }}<br>
+                                <strong>D:</strong> {{ question.option_d }}<br>
+                                <strong>Correct Answer:</strong> {{ question.correct_answer }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<script>
+document.getElementById('add-question').addEventListener('click', function() {
+    var container = document.getElementById('questions-container');
+    var questionBlock = document.querySelector('.question-block').cloneNode(true);
+    container.appendChild(questionBlock);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\track_student_progress.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}Track Student Progress{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Track Student Progress</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Exam</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for progress in progress %}
+                <tr>
+                    <td>{{ progress.student.name }}</td>
+                    <td>{{ progress.mock_test.title }}</td>
+                    <td>{{ progress.score }}</td>
+                    <td>{{ progress.date }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

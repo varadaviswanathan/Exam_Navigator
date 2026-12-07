@@ -1,0 +1,29 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\upload_material.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}Upload Study Material{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Upload Study Material</h2>
+    <form action="{{ url_for('educator.upload_material') }}" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select class="form-select" id="category" name="category" required>
+                <option value="notes">Notes</option>
+                <option value="pyq">Previous Year Questions</option>
+                <option value="syllabus">Syllabus</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="file_path" class="form-label">File</label>
+            <input type="file" class="form-control" id="file_path" name="file_path" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
+{% endblock %}

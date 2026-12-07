@@ -1,0 +1,39 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\mock_test_dashboard.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}Mock Test Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Mock Test Dashboard</h2>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Create Mock Test</h5>
+                    <p class="card-text">Create a new mock test.</p>
+                    <a href="{{ url_for('educator.create_mock_test') }}" class="btn btn-primary">Create</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">View Mock Tests</h5>
+                    <p class="card-text">View and manage existing mock tests.</p>
+                    <a href="{{ url_for('educator.view_mock_tests') }}" class="btn btn-primary">View</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Add Questions</h5>
+                    <p class="card-text">Add questions to a mock test.</p>
+                    <a href="{{ url_for('educator.add_mock_test_question') }}" class="btn btn-primary">Add</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

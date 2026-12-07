@@ -1,0 +1,173 @@
+{% extends "student/studentbase.html" %}
+
+{% block title %}Study Timetable | Exam Navigator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Study Timetable</h2>
+    <form method="POST" action="{{ url_for('student.study_timetable') }}">
+        <div class="mb-3">
+            <label for="exam_id" class="form-label">Select Exam</label>
+            <select class="form-control" id="exam_id" name="exam_id" required>
+                <option value="">Select an exam</option>
+                {% for exam in exams %}
+                    <option value="{{ exam.id }}">{{ exam.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" class="form-control" id="subject" name="subject" required>
+        </div>
+        <div class="mb-3">
+            <label for="study_hours" class="form-label">Study Hours</label>
+            <input type="number" class="form-control" id="study_hours" name="study_hours" required>
+        </div>
+        <div class="mb-3">
+            <label for="recommended_hours" class="form-label">Recommended Hours</label>
+            <input type="number" class="form-control" id="recommended_hours" name="recommended_hours" required>
+        </div>
+        <div class="mb-3">
+            <label for="start_date" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="start_date" name="start_date" required>
+        </div>
+        <div class="mb-3">
+            <label for="end_date" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="end_date" name="end_date" required>
+        </div>
+        <div class="mb-3">
+            <label for="priority" class="form-label">Priority Level</label>    <span id="priority-display"></span> <!-- This will show the string value of priority -->
+    
+            <!-- Priority is now numeric (1, 2, or 3) -->
+            <input type="number" class="form-control" id="priority" name="priority" required>
+            </div>
+        
+        
+        <button type="submit" class="btn btn-primary">Add to Timetable</button>
+    </form>
+    <div class="mt-5">
+        <h3>Your Study Timetable</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Daily Hours</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Priority</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for timetable in timetables %}
+                <tr>
+                    <td>{{ timetable.subject }}</td>
+                    <td>{{ timetable.daily_hours }}</td>
+                    <td>{{ timetable.start_date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ timetable.end_date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ timetable.priority_level }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var examSelect = document.getElementById('exam_id');
+        var subjectInput = document.getElementById('subject');
+        var studyHoursInput = document.getElementById('study_hours');
+        var recommendedHoursInput = document.getElementById('recommended_hours');
+        var startDateInput = document.getElementById('start_date');
+        var endDateInput = document.getElementById('end_date');
+        var priorityInput = document.getElementById('priority');
+        var priorityDisplay = document.getElementById('priority-display'); // This will show the priority string
+    
+        examSelect.addEventListener('change', function() {
+            var examId = examSelect.value;
+            if (examId) {
+                fetch(`/student/get_exam_dates/${examId}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log(data); // Debugging
+                        var tentativeDate = new Date(data.tentative_date);
+                        var officialDate = new Date(data.official_date);
+    
+                        if (data.tentative_date) {
+                            startDateInput.value = data.tentative_date;
+                        }
+                        if (data.official_date) {
+                            endDateInput.value = data.official_date;
+                        }
+    
+                        // Calculate remaining days between today and the official exam date
+                        var today = new Date();
+                        var timeDiff = officialDate - today;
+                        var remainingDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    
+                        // Calculate the priority based on remaining days (numeric priority)
+                        var priorityNumeric;
+                        if (remainingDays > 15) {
+                            priorityNumeric = 1; // Low priority if more than 15 days left
+                        } else if (remainingDays > 7) {
+                            priorityNumeric = 2; // Medium priority if 7-15 days left
+                        } else {
+                            priorityNumeric = 3; // High priority if less than 7 days left
+                        }
+
+                        // Convert numeric priority to string for display purposes
+                        var priorityString;
+                        switch (priorityNumeric) {
+                            case 1:
+                                priorityString = "Low";
+                                break;
+                            case 2:
+                                priorityString = "Medium";
+                                break;
+                            case 3:
+                                priorityString = "High";
+                                break;
+                            default:
+                                priorityString = "Unknown"; // Fallback, although this shouldn't happen
+                        }
+
+                        // Example logic to calculate study hours based on the remaining days
+                        var recommendedHours = remainingDays / 10; // Example logic for daily study hours
+                        
+                        // Round the recommended hours to nearest whole number
+                        recommendedHours = Math.round(recommendedHours); // Round to the nearest whole number
+    
+                        // Populate form fields with calculated data
+                        subjectInput.value = ""; // Example subject, adjust as needed
+                        studyHoursInput.value = recommendedHours;
+                        recommendedHoursInput.value = recommendedHours;
+                        priorityInput.value = priorityNumeric; // Keep numeric value for form
+    
+                        // Print calculated timetable info (for debugging)
+                        console.log(`Study Plan for "${subjectInput.value}":`);
+                        console.log(`- Start Date: ${data.tentative_date}`);
+                        console.log(`- End Date: ${data.official_date}`);
+                        console.log(`- Remaining Days: ${remainingDays}`);
+                        console.log(`- Priority (Numeric): ${priorityNumeric}`);
+                        console.log(`- Priority (String): ${priorityString}`);  // Display the string version of priority
+                        
+                        // Update the string version of priority in the UI
+                        if (priorityDisplay) {
+                            priorityDisplay.textContent = ` :${priorityString}`; // Display in the span
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching exam dates:', error);
+                        alert('Error fetching exam dates. Please try again later.');
+                    });
+            }
+        });
+    });
+</script>
+
+
+{% endblock %}

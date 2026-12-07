@@ -1,0 +1,28 @@
+{% extends "student/studentbase.html" %}
+
+{% block title %}Feedback | Exam Navigator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Feedback</h2>
+    <form method="POST" action="{{ url_for('student.feedback') }}">
+        <div class="mb-3">
+            <label for="test_id" class="form-label">Test ID</label>
+            <input type="text" class="form-control" id="test_id" name="test_id" required>
+        </div>
+        <div class="mb-3">
+            <label for="feedback_text" class="form-label">Feedback</label>
+            <textarea class="form-control" id="feedback_text" name="feedback_text" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+    </form>
+    <div class="mt-4">
+        <h4>Previous Feedback</h4>
+        <ul class="list-group">
+            {% for feedback in feedbacks %}
+            <li class="list-group-item">Test ID: {{ feedback.test_id }} - Feedback: {{ feedback.feedback_text }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "student/studentbase.html" %}
+
+{% block title %}Select Mock Test | Exam Navigator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Select Mock Test</h2>
+    <form method="POST" action="{{ url_for('student.select_mock_test') }}">
+        <div class="mb-3">
+            <label for="test_id" class="form-label">Select Mock Test</label>
+            <select class="form-control" id="test_id" name="test_id" required>
+                {% for mock_test in mock_tests %}
+                    <option value="{{ mock_test.id }}">{{ mock_test.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Start Test</button>
+    </form>
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+{% endblock %}

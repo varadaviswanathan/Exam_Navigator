@@ -1,0 +1,41 @@
+{% extends "student/studentbase.html" %}
+
+
+{% block title %}Study Timetable | Exam Navigator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Manage Study Timetable</h2>
+    <form method="POST" action="{{ url_for('student.manage_timetable') }}">
+        <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" class="form-control" id="subject" name="subject" required>
+        </div>
+        <div class="mb-3">
+            <label for="daily_hours" class="form-label">Daily Study Hours</label>
+            <input type="number" class="form-control" id="daily_hours" name="daily_hours" required>
+        </div>
+        <div class="mb-3">
+            <label for="start_date" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="start_date" name="start_date" required>
+        </div>
+        <div class="mb-3">
+            <label for="end_date" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="end_date" name="end_date" required>
+        </div>
+        <div class="mb-3">
+            <label for="priority" class="form-label">Priority Level</label>
+            <input type="number" class="form-control" id="priority" name="priority" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Schedule</button>
+    </form>
+    <div class="mt-4">
+        <h4>Current Timetable</h4>
+        <ul class="list-group">
+            {% for timetable in timetables %}
+            <li class="list-group-item">Subject: {{ timetable.subject }} - Hours: {{ timetable.daily_hours }} - Priority: {{ timetable.priority_level }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "admin/adminbase.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block styles %}
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+    .card-title {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .card-text {
+        font-size: 16px;
+        color: #555;
+    }
+
+    .btn-primary {
+        background-color: #4B1E74;
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #1D0427;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Monitor Educator Activities</h5>
+                <p class="card-text">Track all educator uploads, including study materials and mock test questions.</p>
+                <a href="{{ url_for('admin.monitor_educator_activities') }}" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Manage Exam Dates</h5>
+                <p class="card-text">Upload tentative exam dates and update them when official dates are announced.</p>
+                <a href="{{ url_for('admin.manage_exam_dates') }}" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">User Reports</h5>
+                <p class="card-text">Handle technical issues and manage reports from students regarding educator misconduct.</p>
+                <a href="{{ url_for('admin.user_reports') }}" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">View Feedbacks</h5>
+                <p class="card-text">View feedbacks from students regarding mock tests.</p>
+                <a href="{{ url_for('admin.view_feedbacks') }}" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Add New Exam</h5>
+                <p class="card-text">Add new exams to the system. with dates other details   </p>
+                <a href="{{ url_for('admin.add_exam') }}" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">View Exams</h5>
+                <p class="card-text">View and manage existing exams. and search by all</p>
+                <a href="{{ url_for('admin.view_exams') }}" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Study Material Reactions</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Likes</th>
+                            <th>Dislikes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for material in study_materials %}
+                            <tr>
+                                <td>{{ material.title }}</td>
+                                <td>{{ material.likes }}</td>
+                                <td>{{ material.dislikes }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

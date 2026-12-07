@@ -1,0 +1,56 @@
+{% extends "admin/adminbase.html" %}
+
+{% block title %}Add New Exam{% endblock %}
+
+{% block styles %}
+<style>
+    .form-control {
+        border-radius: 5px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #4B1E74;
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #1D0427;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>Add New Exam</h2>
+<form action="{{ url_for('admin.add_exam') }}" method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Exam Name</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="stream" class="form-label">Stream</label>
+        <select class="form-control" id="stream" name="stream" required>
+            <option value="">Select Stream</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Humanities">Humanities</option>
+            <option value="Others">Others</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="tentative_date" class="form-label">Tentative Date</label>
+        <input type="date" class="form-control" id="tentative_date" name="tentative_date">
+    </div>
+    <div class="mb-3">
+        <label for="official_date" class="form-label">Official Date</label>
+        <input type="date" class="form-control" id="official_date" name="official_date">
+    </div>
+    <button type="submit" class="btn btn-primary">Add Exam</button>
+</form>
+{% endblock %}

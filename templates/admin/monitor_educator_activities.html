@@ -1,0 +1,55 @@
+{% extends "admin/adminbase.html" %}
+
+{% block title %}Monitor Educator Activities{% endblock %}
+
+{% block styles %}
+<style>
+    .table {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+
+    .btn {
+        margin-right: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>Monitor Educator Activities</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Qualifications</th>
+            <th>Verification Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for educator in educators %}
+        <tr>
+            <td>{{ educator.id }}</td>
+            <td>{{ educator.name }}</td>
+            <td>{{ educator.qualifications }}</td>
+            <td>{{ educator.verification_status }}</td>
+            <td>
+                <form action="{{ url_for('admin.verify_educator', educator_id=educator.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-success">Verify</button>
+                </form>
+                <form action="{{ url_for('admin.deactivate_educator', educator_id=educator.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-warning">Deactivate</button>
+                </form>
+              
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "admin/adminbase.html" %}
+
+{% block title %}Manage Exam Dates{% endblock %}
+
+{% block styles %}
+<style>
+    .form-control {
+        border-radius: 5px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #4B1E74;
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #1D0427;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>Manage Exam Dates</h2>
+<form action="{{ url_for('admin.manage_exam_dates') }}" method="POST">
+    <div class="mb-3">
+        <label for="stream" class="form-label">Select Stream</label>
+        <select class="form-control" id="stream" name="stream" onchange="filterExams()">
+            <option value="">Select Stream</option>
+            {% for stream in streams %}
+            <option value="{{ stream[0] }}">{{ stream[0] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="exam_id" class="form-label">Select Exam</label>
+        <select class="form-control" id="exam_id" name="exam_id">
+            <option value="">Select Exam</option>
+            {% for exam in exams %}
+            <option value="{{ exam.id }}" data-stream="{{ exam.stream }}">{{ exam.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="tentative_date" class="form-label">Tentative Date</label>
+        <input type="date" class="form-control" id="tentative_date" name="tentative_date">
+    </div>
+    <div class="mb-3">
+        <label for="official_date" class="form-label">Official Date</label>
+        <input type="date" class="form-control" id="official_date" name="official_date">
+    </div>
+    <button type="submit" class="btn btn-primary">Update Dates</button>
+</form>
+
+<script>
+    function filterExams() {
+        var selectedStream = document.getElementById('stream').value;
+        var examSelect = document.getElementById('exam_id');
+        var options = examSelect.getElementsByTagName('option');
+        for (var i = 0; i < options.length; i++) {
+            var option = options[i];
+            if (option.getAttribute('data-stream') === selectedStream || option.value === "") {
+                option.style.display = 'block';
+            } else {
+                option.style.display = 'none';
+            }
+        }
+    }
+</script>
+{% endblock %}

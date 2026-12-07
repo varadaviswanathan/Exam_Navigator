@@ -1,0 +1,37 @@
+{% extends "student/studentbase.html" %}
+
+{% block title %}View Feedbacks | Exam Navigator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">My Feedbacks</h2>
+    {% if feedbacks %}
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Test ID</th>
+                        <th>Difficulty</th>
+                        <th>Fairness</th>
+                        <th>Errors</th>
+                        <th>Date Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for feedback in feedbacks %}
+                    <tr>
+                        <td>{{ feedback.test_id }}</td>
+                        <td>{{ feedback.difficulty }}</td>
+                        <td>{{ feedback.fairness }}</td>
+                        <td>{{ feedback.errors }}</td>
+                        <td>{{ feedback.created_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center mt-4">No feedbacks available at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

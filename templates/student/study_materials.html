@@ -1,0 +1,102 @@
+{% extends "student/studentbase.html" %}
+
+{% block title %}Study Materials | Exam Navigator{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center fw-bold text-primary">📚 Study Materials</h2>
+
+    <!-- Exam and Category Selection -->
+    <form method="GET" action="{{ url_for('student.study_materials') }}" class="mb-4">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <label for="exam" class="form-label fw-semibold">Select Exam</label>
+                <select class="form-select shadow-sm" id="exam" name="exam_id" required>
+                    {% for exam in exams %}
+                    <option value="{{ exam.id }}" {% if exam.id == request.args.get('exam_id')|int %}selected{% endif %}>{{ exam.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="category" class="form-label fw-semibold">Select Category</label>
+                <select class="form-select shadow-sm" id="category" name="category">
+                    <option value="" {% if not request.args.get('category') %}selected{% endif %}>All Categories</option>
+                    <option value="notes" {% if request.args.get('category') == 'notes' %}selected{% endif %}>Notes</option>
+                    <option value="pyq" {% if request.args.get('category') == 'pyq' %}selected{% endif %}>Previous Year Questions</option>
+                    <option value="syllabus" {% if request.args.get('category') == 'syllabus' %}selected{% endif %}>Syllabus</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 shadow">Load Materials</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Study Materials Grid -->
+    {% if materials %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for material in materials %}
+        <div class="col">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-primary fw-bold">{{ material.title }}</h5>
+                    <p class="card-text text-muted">{{ material.description }}</p>
+                    <p class="card-text"><strong>Category:</strong> {{ material.category }}</p>
+                    <a href="{{ url_for('static', filename=material.file_path.replace('\\', '/').split('static/', 1)[-1]) }}"
+                        class="btn btn-outline-primary btn-sm shadow-sm" target="_blank">
+                        <i class="fas fa-file-alt"></i> Access Material
+                    </a>
+                </div>
+                <div class="card-footer bg-white border-0 text-center">
+                    <button class="btn btn-outline-success btn-sm me-2" onclick="reactToMaterial({{ material.id }}, 'like')">
+                        <i class="fas fa-thumbs-up"></i> <span id="like-count-{{ material.id }}">{{ material.likes }}</span>
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" onclick="reactToMaterial({{ material.id }}, 'dislike')">
+                        <i class="fas fa-thumbs-down"></i> <span id="dislike-count-{{ material.id }}">{{ material.dislikes }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center" role="alert">
+        Currently, there are no notes available for this exam.
+    </div>
+    {% endif %}
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<script>
+    function reactToMaterial(materialId, reaction) {
+        console.log(`Reacting to material ${materialId} with ${reaction}`);
+
+        fetch(`/student/study_materials/${materialId}/react`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ reaction: reaction })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                document.getElementById(`like-count-${materialId}`).innerText = data.likes;
+                document.getElementById(`dislike-count-${materialId}`).innerText = data.dislikes;
+            } else {
+                alert('Error recording your reaction.');
+            }
+        })
+        .catch(error => {
+            alert('There was an error processing your request.');
+        });
+    }
+</script>
+{% endblock %}

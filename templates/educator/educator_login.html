@@ -1,0 +1,157 @@
+{% extends "educator/educatorbase.html" %}
+
+
+{% block title %}Exam Navigator - Educator login{% endblock %}
+{% block styles %}
+    <style>
+        /* Home Button Styling */
+        .home-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .home-button a {
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .home-button a:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .login-box {
+            width: 450px; /* Increased width */
+            padding: 50px; /* Increased padding */
+            margin-left: 30%; /* Adjusted for centering */
+            margin-bottom: 10%; /* Adjusted margin for positioning */
+            margin-top: 5%; /* Adjusted margin for positioning */
+            border-radius: 10px;
+            background: linear-gradient(to bottom, #4B1E74, #1D0427); /* Semi-transparent background */
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px); /* Adds a glass effect */
+        }
+        
+        h2 {
+            color: white;
+            font-size: 28px; /* Increased font size */
+            margin-bottom: 30px; /* Increased space below title */
+        }
+        
+        .input-group {
+            margin-bottom: 20px; /* Increased margin for input fields */
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px; /* Increased padding */
+            border: none;
+            border-radius: 5px;
+            font-size: 18px; /* Increased font size */
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .options {
+            text-align: right;
+            font-size: 16px; /* Increased font size */
+            color: white;
+            margin-bottom: 20px; /* Increased margin */
+        }
+        
+        .options a {
+            color: #f0a500;
+            text-decoration: none;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px; /* Increased padding */
+            border: none;
+            background: #f0a500;
+            color: white;
+            font-size: 18px; /* Increased font size */
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .login-btn:hover {
+            background: #d78a00;
+        }
+        
+        .or {
+            margin: 10px 0;
+            color: white;
+        }
+        
+        .google-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .google-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .signup-link {
+            margin-top: 20px; /* Increased space from button */
+            color: white;
+        }
+        
+        .signup-link a {
+            color: #f0a500;
+            text-decoration: none;
+        }
+    </style>
+{% endblock %}
+
+
+
+{% block content %}
+ 
+
+    <div class="login-box">
+        <h2>Educator Login</h2>
+        <form action="{{ url_for('educator.login') }}" method="POST">
+            <div class="input-group">
+                <input type="email" id="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+        
+            <button type="submit" class="login-btn">Login Now →</button>
+            <p class="signup-link">New Here? <a href="{{ url_for('educator.signup') }}">Sign Up</a></p>
+        </form>
+    </div>
+    {% endblock %}
+    {% block  custom_scripts  %}
+    <script>
+        function validateLogin() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            
+            if (email === "" || password === "") {
+                alert("Please fill in all fields.");
+                return false;
+            }
+            alert("Login Successful!");
+            return true;
+        }
+    </script>
+    {% endblock %}

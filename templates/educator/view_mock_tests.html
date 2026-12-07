@@ -1,0 +1,22 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\view_mock_tests.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}View Mock Tests{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Existing Mock Tests</h2>
+    <ul class="list-group">
+        {% for mock_test in mock_tests %}
+            <li class="list-group-item">
+                <h5>{{ mock_test.title }} - {{ mock_test.duration }} minutes</h5>
+                <ul>
+                    {% for question in mock_test.questions %}
+                        <li>{{ question.question_text }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

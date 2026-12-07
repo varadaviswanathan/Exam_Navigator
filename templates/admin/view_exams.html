@@ -1,0 +1,76 @@
+{% extends "admin/adminbase.html" %}
+
+{% block title %}View Exams{% endblock %}
+
+{% block styles %}
+<style>
+    .table {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+
+    .form-control {
+        border-radius: 5px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #4B1E74;
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #1D0427;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>View Exams</h2>
+<form method="POST" action="{{ url_for('admin.view_exams') }}">
+    <div class="mb-3">
+        <label for="stream" class="form-label">Select Stream</label>
+        <select class="form-control" id="stream" name="stream">
+            <option value="">All Streams</option>
+            {% for stream in streams %}
+            <option value="{{ stream[0] }}">{{ stream[0] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="search_query" class="form-label">Search Exams</label>
+        <input type="text" class="form-control" id="search_query" name="search_query" placeholder="Search by exam name">
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+<table class="table mt-4">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Stream</th>
+            <th>Tentative Date</th>
+            <th>Official Date</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for exam in exams %}
+        <tr>
+            <td>{{ exam.id }}</td>
+            <td>{{ exam.name }}</td>
+            <td>{{ exam.stream }}</td>
+            <td>{{ exam.tentative_date }}</td>
+            <td>{{ exam.official_date }}</td>
+            <td>{{ exam.description }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

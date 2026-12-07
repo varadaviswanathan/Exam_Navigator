@@ -1,0 +1,17 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\review_feedback.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}Review Feedback{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Review Feedback</h2>
+    <ul class="list-group">
+        {% for feedback in feedbacks %}
+            <li class="list-group-item">
+                <strong>{{ feedback.student.name }}:</strong> {{ feedback.comment }}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

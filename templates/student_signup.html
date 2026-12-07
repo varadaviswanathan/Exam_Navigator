@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Exam Navigator - Student Signup{% endblock %}
+
+{% block styles %}
+<style>
+  
+
+    .containerr {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 900px;
+        overflow: hidden; /* Hide the scrollbar */
+        margin: 50px auto;
+        text-align: center;
+        box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+        height: auto;
+        max-height: 90vh; /* Limit max height */ 
+    }
+
+    h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 100%;
+        margin-top: 10px;
+        border-spacing: 8px; /* Reduced spacing */
+    }
+
+    td {
+        text-align: left;
+        padding: 8px; /* Reduced padding */
+        font-size: 14px;
+    }
+
+    td label {
+        font-size: 16px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px; /* Reduced padding */
+        border: none;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 14px;
+    }
+
+    input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    select {
+        width: 100%;
+        padding: 8px; /* Matching padding with inputs */
+        background: rgba(255, 255, 255, 0.2);
+         
+        border-radius: 5px;
+        border: none;
+        font-size: 14px;
+    }
+
+    select:focus {
+        outline: none;
+        background-color: white;
+        border: 2px solid #0066cc;
+    }
+    input:focus {
+        outline: none;
+        border: 2px solid #0066cc;
+    }
+
+    .register-btn {
+        width: 50%;
+        padding: 10px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 5px; 
+        background: #f0a500;
+        border: 2px solid white;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .register-btn:hover {
+        background: #0066cc;
+        color: white;
+    }
+
+    .error {
+        color: red;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .gender-options {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .stream-options {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .stream-options label {
+        font-size: 16px;
+    }
+
+    .gender-options label {
+        font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .containerr {
+            width: 95%;
+            padding: 15px;
+            height: auto; /* Allow content to adjust */
+        }
+
+        h2 {
+            font-size: 28px;
+        }
+
+        .register-btn {
+            width: 100%;
+        }
+
+        td {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        td {
+            font-size: 12px;
+        }
+
+        input {
+            font-size: 12px;
+        }
+
+        .register-btn {
+            width: 100%;
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="containerr">
+    <h2>Student Registration</h2>
+    <form action="{{ url_for('student.signup') }}" method="POST">
+        <table>
+            <tr>
+                <td><label for="firstName">First Name:</label></td>
+                <td><input type="text" id="firstName" name="first_name" placeholder="Enter First Name" required></td>
+            </tr>
+            <tr>
+                <td><label for="lastName">Last Name:</label></td>
+                <td><input type="text" id="lastName" name="last_name" placeholder="Enter Last Name" required></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" id="email" name="email" placeholder="Enter Email" required></td>
+            </tr>
+            <tr>
+                <td><label for="dob">Date of Birth:</label></td>
+                <td><input type="date" id="dob" name="dob" required></td>
+            </tr>
+            <tr>
+                <td><label>Gender:</label></td>
+                <td class="gender-options">
+                    <label><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </td>
+            </tr>
+           
+            <tr>
+                <td><label for="stream">Stream:</label></td>
+                <td class="stream-options">
+                    <select name="Stream" id="stream" required>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Humanities">Humanities</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </td>
+            </tr>
+            
+
+            <tr>
+                <td><label for="username">Username:</label></td>
+                <td><input type="text" id="username" name="username" placeholder="Enter Username" required></td>
+            </tr>
+            <tr>
+                <td><label for="password">Password:</label></td>
+                <td><input type="password" id="password" name="password" placeholder="Enter Password" required></td>
+            </tr>
+            <tr>
+                <td><label for="confirmPassword">Confirm Password:</label></td>
+                <td><input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm Password" required></td>
+            </tr>
+ 
+        </table>
+        <button class="register-btn" type="submit">Register</button>
+    </form>
+</div>
+{% endblock %}

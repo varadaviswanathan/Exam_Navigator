@@ -1,0 +1,88 @@
+<!-- filepath: c:\Users\hp\Desktop\exam navigator - Copy\templates\educator\manage_mock_tests.html -->
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}Manage Mock Tests{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Manage Mock Tests</h2>
+    {% if exam %}
+        <p>Selected Exam: <strong>{{ exam.name }}</strong></p>
+    {% else %}
+        <p>No exam selected.</p>
+    {% endif %}
+    <form action="{{ url_for('educator.manage_mock_tests') }}" method="POST">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="mb-3">
+            <label for="exam_name" class="form-label">Exam Name</label>
+            <input type="text" class="form-control" id="exam_name" name="exam_name" value="{{ exam.name }}" readonly>
+            <input type="hidden" id="exam_id" name="exam_id" value="{{ exam.id }}">
+        </div>
+        <div class="mb-3">
+            <label for="duration" class="form-label">Duration (minutes)</label>
+            <input type="number" class="form-control" id="duration" name="duration" required>
+        </div>
+        <div class="mb-3">
+            <label for="negative_marking" class="form-label">Negative Marking</label>
+            <input type="number" step="0.01" class="form-control" id="negative_marking" name="negative_marking" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Mock Test</button>
+    </form>
+    <div class="mt-4">
+        <h3>Add Questions</h3>
+        <form action="{{ url_for('educator.add_mock_test_question') }}" method="POST">
+            <div class="mb-3">
+                <label for="test_id" class="form-label">Mock Test</label>
+                <select class="form-control" id="test_id" name="test_id" required>
+                    {% for mock_test in mock_tests %}
+                        <option value="{{ mock_test.id }}">{{ mock_test.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="question_text" class="form-label">Question Text</label>
+                <textarea class="form-control" id="question_text" name="question_text" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="option_a" class="form-label">Option A</label>
+                <input type="text" class="form-control" id="option_a" name="option_a" required>
+            </div>
+            <div class="mb-3">
+                <label for="option_b" class="form-label">Option B</label>
+                <input type="text" class="form-control" id="option_b" name="option_b" required>
+            </div>
+            <div class="mb-3">
+                <label for="option_c" class="form-label">Option C</label>
+                <input type="text" class="form-control" id="option_c" name="option_c" required>
+            </div>
+            <div class="mb-3">
+                <label for="option_d" class="form-label">Option D</label>
+                <input type="text" class="form-control" id="option_d" name="option_d" required>
+            </div>
+            <div class="mb-3">
+                <label for="correct_answer" class="form-label">Correct Answer</label>
+                <select class="form-control" id="correct_answer" name="correct_answer" required>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Question</button>
+        </form>
+    </div>
+    <div class="mt-4">
+        <h3>Existing Mock Tests</h3>
+        <ul class="list-group">
+            {% for mock_test in mock_tests %}
+                <li class="list-group-item">
+                    {{ mock_test.title }} - {{ mock_test.duration }} minutes
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

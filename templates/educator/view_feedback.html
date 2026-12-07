@@ -1,0 +1,37 @@
+{% extends "educator/educatorbase.html" %}
+
+{% block title %}View Feedback{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>All Feedback</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Student id</th> 
+                <th>Difficulty</th>
+                <th>Fairness</th>
+                <th>Errors</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedbacks %}
+                <tr> 
+                    <td>{{ feedback.student_id }}</td> 
+                    <!-- Accessing the test's name using the 'mock_test' relationship -->
+               
+                    <!-- Displaying feedback difficulty -->
+                    <td>{{ feedback.difficulty }}</td> 
+                    <!-- Displaying feedback fairness -->
+                    <td>{{ feedback.fairness }}</td> 
+                    <!-- Displaying any errors the student reported -->
+                    <td>{{ feedback.errors or 'No errors reported' }}</td> 
+                    <!-- Displaying the feedback creation date -->
+                    <td>{{ feedback.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td> 
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

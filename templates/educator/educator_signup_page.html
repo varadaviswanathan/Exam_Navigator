@@ -1,0 +1,189 @@
+{% extends "educator/educatorbase.html" %}
+
+
+{% block title %}Exam Navigator - educator signup{% endblock %}
+{% block styles %}
+    <style>
+       
+        /* General Container Styling */
+        .containerr {
+            width: 100%;
+            max-width: 600px; /* Max width for better readability */
+            min-height: 700px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            color: white;
+            text-align: center;
+            margin: 0 auto; /* Centering the form */
+            margin-top: 50px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: white;
+        }
+
+        /* Input Group Styling */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            margin-bottom: 5px; /* Added margin for spacing */
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Gender Selection Styling */
+        .gender-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .gender-group label {
+            font-weight: normal;
+            font-size: 16px;
+        }
+
+        .gender-group input {
+            margin-right: 8px;
+        }
+
+        /* File Input Styling */
+        .input-group input[type="file"] {
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Button Styling */
+        .signup-btn {
+            margin-top: 15px;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            background: #218838;
+        }
+
+        .signup-btn:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        }
+
+        /* Login Option Styling */
+        .login-option {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-option a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-option a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="containerr">
+        <h2>Educator Sign Up</h2>
+        <form action="{{ url_for('educator.signup') }}" method="POST" enctype="multipart/form-data">
+            <div class="input-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username  " required>
+            </div>
+           
+            <div class="input-group">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+
+            <div class="input-group">
+                <label for="confirm-password">Confirm Password:</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+            </div>
+
+            <!-- Gender Selection -->
+            <div class="input-group">
+                <label>Gender:</label>
+                <div class="gender-group">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female" required> Female</label>
+                    <label><input type="radio" name="gender" value="other" required> Other</label>
+                </div>
+            </div>
+
+            <!-- Qualification Input -->
+            <div class="input-group">
+                <label for="qualification">Qualification:</label>
+                <input type="text" id="qualification" name="qualification" placeholder="Enter your qualification" required>
+            </div>
+
+            <!-- Certificate Upload -->
+            <div class="input-group">
+                <label for="certificate">Upload Certificate:</label>
+                <input type="file" id="certificate" name="certificate" required>
+            </div>
+                    <!-- Dropdown for selecting an exam -->
+            <div class="input-group">
+                <label for="exam">Select Exam:</label>
+                <select id="exam" name="exam" required>
+                    <option value="">Select an Exam</option>
+                    {% for exam in exams %}
+                        <option value="{{ exam.id }}">{{ exam.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button class="signup-btn" type="submit">Sign Up</button>
+        </form>
+
+        <div class="login-option"> 
+            Already have an account?  <a href="{{ url_for('educator.login') }}">Login</a>
+        </div>
+    </div>
+{% endblock %}

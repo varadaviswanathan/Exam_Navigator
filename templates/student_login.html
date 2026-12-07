@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Exam Navigator - Student Login{% endblock %}
+
+{% block styles %}
+<style>
+    /* Body to fill the entire viewport and center content */
+ 
+
+    /* Container */
+    
+    .containerr {
+        width: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        color: white;
+        text-align: center;
+        margin-left: 599px;
+        margin-top: 79px;
+        margin-bottom: 107px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: white;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    .input-group label {
+        font-weight: bold;
+    }
+
+    .input-group input {
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        outline: none;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    .input-group input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .login-btn {
+        margin-top: 10px;
+        padding: 10px;
+        background: #f0a500;
+        color: white;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        width: 100%;
+    }
+
+    .login-btn:hover {
+        background: #d78a00;
+    }
+
+    .forgot-password, .signup-option {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .forgot-password a, .signup-option a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .forgot-password a:hover, .signup-option a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+</div>
+<div class="containerr">
+    <h2>STUDENT LOGIN</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('student.login') }}" method="POST">
+        <div class="input-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="forgot-password">
+        <a href="#"> </a>
+    </div>
+
+    <div class="signup-option">
+        Don't have an account? <a href="{{ url_for('student.signup') }}">Sign Up</a>
+    </div>
+</div>
+{% endblock %}
